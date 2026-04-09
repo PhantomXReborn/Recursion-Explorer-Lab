@@ -1,0 +1,160 @@
+================================================================================
+                   RECURSION EXPLORER LAB - MISSING SEGMENTS HINTS
+================================================================================
+
+SEGMENT 1: factorial()
+================================================================================
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+Trace for factorial(4):
+factorial(4) = 4 * factorial(3)
+factorial(3) = 3 * factorial(2)  
+factorial(2) = 2 * factorial(1)
+factorial(1) = 1
+= 4 * 3 * 2 * 1 = 24
+
+SEGMENT 2: fibonacci() slow
+================================================================================
+def fibonacci(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)
+
+Trace for fibonacci(4):
+fib(4) = fib(3) + fib(2)
+fib(3) = fib(2) + fib(1)
+fib(2) = fib(1) + fib(0) = 1 + 0 = 1
+fib(3) = 1 + 1 = 2
+fib(4) = 2 + 1 = 3
+
+SEGMENT 3: fibonacci_memoized()
+================================================================================
+def fibonacci_memoized(n, memo=None):
+    if memo is None:
+        memo = {}
+    
+    if n in memo:
+        return memo[n]
+    
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        memo[n] = fibonacci_memoized(n-1, memo) + fibonacci_memoized(n-2, memo)
+        return memo[n]
+
+SEGMENT 4: towers_of_hanoi()
+================================================================================
+def towers_of_hanoi(n, source, target, auxiliary):
+    if n == 1:
+        print(f"Move disk 1 from {source} to {target}")
+        return
+    
+    towers_of_hanoi(n-1, source, auxiliary, target)
+    print(f"Move disk {n} from {source} to {target}")
+    towers_of_hanoi(n-1, auxiliary, target, source)
+
+def towers_of_hanoi_count_moves(n):
+    if n == 1:
+        return 1
+    else:
+        return 2 * towers_of_hanoi_count_moves(n-1) + 1
+
+SEGMENT 5: sum_digits()
+================================================================================
+def sum_digits(n):
+    n = abs(n)
+    if n < 10:
+        return n
+    else:
+        return (n % 10) + sum_digits(n // 10)
+
+Example: sum_digits(123)
+= 3 + sum_digits(12)
+= 3 + (2 + sum_digits(1))
+= 3 + (2 + 1) = 6
+
+SEGMENT 6: reverse_string()
+================================================================================
+def reverse_string(s):
+    if len(s) <= 1:
+        return s
+    else:
+        return s[-1] + reverse_string(s[:-1])
+
+Example: reverse_string("cat")
+= "t" + reverse_string("ca")
+= "t" + ("a" + reverse_string("c"))
+= "t" + ("a" + "c") = "tac"
+
+SEGMENT 7: is_palindrome()
+================================================================================
+def is_palindrome(s):
+    s = s.replace(" ", "").lower()
+    
+    if len(s) <= 1:
+        return True
+    
+    if s[0] != s[-1]:
+        return False
+    
+    return is_palindrome(s[1:-1])
+
+Example: "racecar"
+Compare 'r' == 'r' → check "aceca"
+Compare 'a' == 'a' → check "cec"
+Compare 'c' == 'c' → check "e" → True
+
+SEGMENT 8: power()
+================================================================================
+def power(base, exponent):
+    if exponent == 0:
+        return 1
+    elif exponent < 0:
+        return 1 / power(base, -exponent)
+    else:
+        return base * power(base, exponent - 1)
+
+Example: power(2, 3) = 2 * power(2, 2)
+= 2 * (2 * power(2, 1))
+= 2 * (2 * (2 * power(2, 0)))
+= 2 * (2 * (2 * 1)) = 8
+
+================================================================================
+RECURSION RULES SUMMARY
+================================================================================
+1. ALWAYS have a BASE CASE (stops recursion)
+2. ALWAYS make PROGRESS toward base case
+3. TRUST the recursion (assume recursive call works)
+
+COMMON MISTAKES:
+- No base case → infinite recursion → RecursionError
+- Wrong base case → wrong answer or never terminates
+- Not making progress → infinite recursion
+
+================================================================================
+PERFORMANCE NOTES
+================================================================================
+Fibonacci(40) without memoization: ~1 billion calls
+Fibonacci(40) with memoization: ~40 calls
+
+Factorial(1000) works fine with recursion
+Towers of Hanoi(64) needs 18.4 quintillion moves!
+
+================================================================================
+DEBUGGING TIPS
+================================================================================
+- Add print statements to see recursion depth
+- Use small inputs first (n=3, n=4)
+- Draw the recursion tree on paper
+- Trace through with a debugger
+- Check base case conditions carefully
+================================================================================

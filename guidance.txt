@@ -1,0 +1,181 @@
+================================================================================
+                   RECURSION EXPLORER LAB - STEP BY STEP TUTORIAL
+================================================================================
+
+STEP 1: UNDERSTAND RECURSION (10 minutes)
+================================================================================
+Recursion = function that calls itself
+
+Two RULES:
+1. BASE CASE - When to stop
+2. RECURSIVE CASE - Call yourself with smaller problem
+
+Think: "To solve problem, solve smaller version of same problem"
+
+STEP 2: COMPLETE MISSING SEGMENTS (45 minutes)
+================================================================================
+Complete in this order (easy to hard):
+
+[ ] Segment 1: factorial() - Easiest, great for learning
+[ ] Segment 2: fibonacci() - Classic, but slow
+[ ] Segment 3: fibonacci_memoized() - Fast version
+[ ] Segment 4: towers_of_hanoi() - Harder, visual
+[ ] Segment 5: sum_digits() - Numbers recursion
+[ ] Segment 6: reverse_string() - String recursion
+[ ] Segment 7: is_palindrome() - Check palindrome
+[ ] Segment 8: power() - Math recursion
+
+STEP 3: TEST EACH FUNCTION (15 minutes)
+================================================================================
+After each segment, test:
+
+Test factorial:
+>>> factorial(5)
+Expected: 120
+
+Test fibonacci:
+>>> fibonacci(7)
+Expected: 13
+
+Test reverse_string:
+>>> reverse_string("hello")
+Expected: "olleh"
+
+Test is_palindrome:
+>>> is_palindrome("racecar")
+Expected: True
+
+STEP 4: RUN THE PROGRAM (10 minutes)
+================================================================================
+python main.py
+
+Try this sequence:
+1. Option 1 - Calculate 5! (should be 120)
+2. Option 2 - Calculate F(10) (should be 55)
+3. Option 4 - Visualize F(4) (see recursion tree)
+4. Option 5 - Solve Towers of Hanoi with 3 disks
+5. Option 8 - Check if "racecar" is palindrome
+6. Option 10 - Compare slow vs fast Fibonacci
+
+STEP 5: UNDERSTAND THE RECURSION TREE (10 minutes)
+================================================================================
+Option 4 visualizes how recursion works:
+
+fibonacci(4) called
+  fibonacci(3) called
+    fibonacci(2) called
+      fibonacci(1) called → returns 1
+      fibonacci(0) called → returns 0
+    returns 1
+    fibonacci(1) called → returns 1
+  returns 2
+  fibonacci(2) called
+    fibonacci(1) called → returns 1
+    fibonacci(0) called → returns 0
+  returns 1
+returns 3
+
+Each call waits for its recursive calls to finish!
+
+STEP 6: ANSWER QUESTIONNAIRE (15 minutes)
+================================================================================
+1. Open questions.txt
+2. Answer all 10 questions
+3. Save the file
+4. Option 12 to review
+
+================================================================================
+RECURSION PATTERNS TO REMEMBER
+================================================================================
+
+PATTERN 1: Countdown
+def countdown(n):
+    if n <= 0: print("Blast off!")
+    else: print(n); countdown(n-1)
+
+PATTERN 2: Sum range
+def sum_range(n):
+    if n == 0: return 0
+    else: return n + sum_range(n-1)
+
+PATTERN 3: List length
+def list_length(lst):
+    if not lst: return 0
+    else: return 1 + list_length(lst[1:])
+
+PATTERN 4: Binary search
+def binary_search(arr, target, low, high):
+    if low > high: return -1
+    mid = (low+high)//2
+    if arr[mid] == target: return mid
+    elif arr[mid] > target: return binary_search(arr, target, low, mid-1)
+    else: return binary_search(arr, target, mid+1, high)
+
+================================================================================
+COMMON MISTAKES & FIXES
+================================================================================
+
+MISTAKE: No base case
+FIX: Always add if statement that stops recursion
+
+MISTAKE: Wrong base case value
+FIX: Test smallest case (n=0, n=1) manually
+
+MISTAKE: Not modifying parameters
+FIX: Ensure recursive call gets closer to base case
+
+MISTAKE: Forgetting return statement
+FIX: Recursive functions need to return values!
+
+MISTAKE: Too deep recursion (RecursionError)
+FIX: Use memoization or convert to iteration
+
+================================================================================
+EXTENSION CHALLENGES
+================================================================================
+
+EASY:
+- Add countdown timer using recursion
+- Implement recursive multiplication (a*b without *)
+- Create recursive drawing (fractals)
+
+MEDIUM:
+- Implement recursive binary search
+- Generate all subsets of a set
+- Solve Maze using recursion (backtracking)
+
+HARD:
+- Implement recursive quicksort algorithm
+- Generate all permutations of a string
+- Solve Sudoku using recursive backtracking
+
+================================================================================
+RECURSION vs ITERATION COMPARISON
+================================================================================
+
+RECURSION (Good for):
+- Tree/graph traversal
+- Divide and conquer
+- Problems with recursive structure
+
+ITERATION (Good for):
+- Simple loops
+- Performance critical code
+- Deep recursion (avoid stack overflow)
+
+BOTH can solve same problems!
+
+================================================================================
+MEMORIZATION TRICK
+================================================================================
+"To understand recursion, you must first understand recursion"
+
+But seriously:
+1. Find base case (smallest problem)
+2. Find recursive pattern (problem = smaller problem + work)
+3. Trust recursion (don't trace too deep)
+4. Test with small inputs first
+
+================================================================================
+                    THINK RECURSIVELY! 🔄
+================================================================================
